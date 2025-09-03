@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "n8n Gemini Workflow",
+  "version": "0.1.0",
+  "description": "Cria workflows no n8n usando o Gemini.",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/workflow/*",
+        "https://*/workflow/*",
+        "http://*/workflows",
+        "https://*/workflows"
+      ],
+      "js": ["content.js"],
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js", "images/logo.png"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ]
+}
